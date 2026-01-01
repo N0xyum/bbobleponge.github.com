@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOB l’éponge • À propos</title>
+    <meta name="description" content="À propos de l’équipe Steal A Brainrot – Règlement et principes" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container nav">
+      <div class="logo">BOB l’éponge <span class="beta">beta</span></div>
+      <nav>
+        <a href="index.html#contact">Formulaire</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">À propos</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-content">
+          <h1>Steal A Brainrot • Règlement</h1>
+          <p>Notre équipe fonctionne sur la confiance, la responsabilité et l’exigence. Lisez et respectez les règles suivantes avant de postuler.</p>
+          <div class="actions">
+            <a class="btn primary" href="index.html#contact">Postuler</a>
+            <a class="btn ghost" href="#rules">Voir le règlement</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </section>
+
+      <section id="rules" class="section container">
+        <h2>Règlement de l’équipe</h2>
+        <p>Les points ci-dessous détaillent nos attentes. Des manquements peuvent entraîner un avertissement ou une exclusion.</p>
+        <ol>
+          <li><strong>Ne pas voler.</strong> Aucune appropriation de ressources, d’actifs, d’idées ou de comptes. Toute contribution doit être déclarée et sourcée.</li>
+          <li><strong>Ne pas trahir.</strong> Confidentialité absolue sur les projets internes, outils et discussions privées. Partage externe interdit sans accord.</li>
+          <li><strong>Caution minimale : 100M.</strong> Chaque membre fournit une caution (100M minimum) servant de garantie en cas de dommages volontaires ou de fraudes. La restitution est effectuée en cas de départ conforme au règlement.</li>
+          <li><strong>Respect et professionnalisme.</strong> Aucune toxicité, harcèlement ou propos discriminatoires. Les échanges se veulent clairs, constructifs et courtois.</li>
+          <li><strong>Fiabilité.</strong> Tenir ses engagements, prévenir en cas d’empêchement, fournir un compte‑rendu bref des avancées.</li>
+          <li><strong>Sécurité.</strong> Ne jamais partager de mots de passe ou données sensibles. Utiliser l’authentification recommandée et des accès limités.</li>
+          <li><strong>Qualité.</strong> Chercher l’amélioration continue: tests, relecture, feedbacks rapides, documentation concise.</li>
+          <li><strong>Traçabilité.</strong> Utiliser les canaux officiels (Discord) pour les décisions ; toute opération importante doit être enregistrée.</li>
+        </ol>
+        <p>En postulant, vous acceptez ce règlement et ses mises à jour. Pour toute question, contactez-nous via le formulaire.</p>
+      </section>
+
+      <section class="section container">
+        <h2>Processus d’adhésion</h2>
+        <ol>
+          <li>Dépôt de candidature avec coordonnées et motivations.</li>
+          <li>Revue interne et éventuel entretien.</li>
+          <li>Validation, versement de la caution (100M minimum) et onboarding.</li>
+        </ol>
+        <p><a class="btn primary" href="index.html#contact">Soumettre une candidature →</a></p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>© <span id="year"></span> BOB l’éponge <span class="beta" aria-hidden="true">beta</span>. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

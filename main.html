@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOB l’éponge • Accueil</title>
+    <meta name="description" content="Page principale – thème noir & violet néon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container nav">
+      <div class="logo">BOB l’éponge <span class="beta">beta</span></div>
+      <nav>
+        <a href="index.html#contact">Formulaire</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">À propos</a>
+        <a href="#contact" class="btn">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-content">
+          <h1>Votre candidature a bien été transmise</h1>
+          <p>Découvrez la suite: catégories de demandes, processus de traitement et réponses aux questions fréquentes. Revenez au formulaire à tout moment pour compléter ou corriger.</p>
+          <div class="actions">
+            <a class="btn primary" href="index.html#contact">Revenir au formulaire</a>
+            <a class="btn ghost" href="#features">Voir les sections</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </section>
+
+      <!-- Anciennes sections "Fonctionnalités" et "Catégories" retirées; contenu déplacé vers Services/À propos -->
+
+      <section id="cta" class="section container">
+        <h2>Que souhaitez-vous faire ?</h2>
+        <div class="cards" style="margin-top:8px">
+          <article class="card">
+            <h3>Découvrir nos Services</h3>
+            <p>Comprendre la mission et l’utilité de la team Steal A Brainrot.</p>
+            <p><a class="inline-cta" href="services.html">Voir les services →</a></p>
+          </article>
+          <article class="card">
+            <h3>Lire le Règlement</h3>
+            <p>Règles détaillées: respect, sécurité, caution minimale 100M, traçabilité.</p>
+            <p><a class="inline-cta" href="about.html#rules">Voir le règlement →</a></p>
+          </article>
+          <article class="card">
+            <h3>Remplir le formulaire</h3>
+            <p>Transmettre vos informations et motivations pour être recontacté.</p>
+            <p><a class="inline-cta" href="index.html#contact">Aller au formulaire →</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="process" class="section container">
+        <h2>Processus de traitement</h2>
+        <p>Notre équipe suit un enchaînement simple pour garantir des réponses rapides et traçables.</p>
+        <ol>
+          <li>Réception de la candidature et attribution d’un identifiant.</li>
+          <li>Lecture et première qualification.</li>
+          <li>Claim par un administrateur sur Discord (si nécessaire).</li>
+          <li>Retour au candidat avec les prochaines étapes.</li>
+        </ol>
+      </section>
+
+      <section id="faq" class="section container">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Combien de temps pour une réponse ?</summary>
+          <p>La plupart des candidatures reçoivent un premier retour sous 24 à 72h.</p>
+        </details>
+        <details>
+          <summary>Puis-je modifier ma candidature ?</summary>
+          <p>Oui. Revenez au formulaire, ajustez les champs et renvoyez. Mentionnez votre identifiant si possible.</p>
+        </details>
+        <details>
+          <summary>Comment savoir si ma candidature est claim ?</summary>
+          <p>Un administrateur déclenchera le claim côté Discord. Vous serez notifié lors du premier retour.</p>
+        </details>
+      </section>
+
+      <section id="contact" class="section container">
+        <h2>Contact</h2>
+        <p>Pour toute question supplémentaire, utilisez le formulaire sur la page dédiée.</p>
+        <p><a class="inline-cta" href="index.html#contact">Aller au formulaire →</a></p>
+      </section>
+
+      <section id="application" class="section container">
+        <h2>Dernière candidature</h2>
+        <div id="app-summary" class="card" style="margin-top:12px"></div>
+        <div style="margin-top:14px" class="card">
+          <h3>Claim via Discord</h3>
+          <p>Pour verrouiller une candidature, exécutez la commande suivante dans votre serveur Discord (administrateurs uniquement):</p>
+          <pre id="claim-text" style="white-space:pre-wrap;background:rgba(255,255,255,0.02);border:1px solid rgba(178,101,255,0.25);padding:10px;border-radius:8px;margin:8px 0"></pre>
+          <p style="color:#a5a5b5">Remarque: nécessite un bot Discord coté serveur pour traiter <code>!claim &lt;ID&gt;</code> et mettre à jour l’état.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>© <span id="year"></span> BOB l’éponge <span class="beta" aria-hidden="true">beta</span>. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const WEBHOOK_URL = 'https://discord.com/api/webhooks/1456335218376966331/OZ2X3zxASdV3gwGT3wfPvjNennY7TXYVkzKK4cQLDZamYjZXkrJRRcnqhV1U1P46VkgQ';
+
+      function sendToWebhook(payload) {
+        try {
+          return fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch {
+          return Promise.resolve();
+        }
+      }
+
+      function renderSummary() {
+        const box = document.getElementById('app-summary');
+        let html = '<p>Aucune candidature enregistrée.</p>';
+        try {
+          const raw = localStorage.getItem('last_application');
+          if (raw) {
+            const a = JSON.parse(raw);
+            html = `
+              <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px">
+                <li><strong>Nom:</strong> ${a.name || 'n/a'}</li>
+                <li><strong>Email:</strong> ${a.email || 'n/a'}</li>
+                <li><strong>Téléphone:</strong> ${a.phone || 'n/a'}</li>
+                <li><strong>Pseudo Roblox:</strong> ${a.roblox || 'n/a'}</li>
+                <li><strong>Sujet:</strong> ${a.subject || 'n/a'}</li>
+                <li><strong>Message:</strong> ${a.message || 'n/a'}</li>
+                <li><strong>Date:</strong> ${a.time || 'n/a'}</li>
+              </ul>`;
+          }
+        } catch {}
+        box.innerHTML = html;
+      }
+
+      function updateClaimText() {
+        const raw = localStorage.getItem('last_application');
+        let id = 'APP_ID';
+        try { id = raw ? (JSON.parse(raw).id || 'APP_ID') : 'APP_ID'; } catch {}
+        const pre = document.getElementById('claim-text');
+        pre.textContent = `!claim ${id}`;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderSummary();
+        updateClaimText();
+      });
+    </script>
+  </body>
+</html>

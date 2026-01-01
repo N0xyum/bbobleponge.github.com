@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOB l’éponge • Services</title>
+    <meta name="description" content="Services de l’équipe Steal A Brainrot – Mission, utilité et parcours" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container nav">
+      <div class="logo">BOB l’éponge <span class="beta">beta</span></div>
+      <nav>
+        <a href="index.html#contact">Formulaire</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">À propos</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-content">
+          <h1>À quoi sert la team Steal A Brainrot ?</h1>
+          <p>Notre équipe coordonne le recrutement, la production et le support autour d’initiatives communautaires et créatives.
+             Objectif: exécuter vite, proprement, avec traçabilité et résultats mesurables.</p>
+          <div class="actions">
+            <a class="btn primary" href="index.html#contact">Rejoindre la team</a>
+            <a class="btn ghost" href="#offerings">Découvrir nos axes</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </section>
+
+      <section id="offerings" class="section container cards">
+        <article class="card">
+          <h3>Organisation & Recrutement</h3>
+          <p>Cadrer les rôles, publier les besoins, qualifier les candidatures et onboarder les talents.</p>
+          <p><a class="inline-cta" href="index.html#contact">Postuler →</a></p>
+        </article>
+        <article class="card">
+          <h3>Production & Projets</h3>
+          <p>Concevoir, planifier, livrer: contenu, events, outils. Qualité, délais, feedback.</p>
+          <p><a class="inline-cta" href="index.html#contact">Proposer un projet →</a></p>
+        </article>
+        <article class="card">
+          <h3>Support & Communauté</h3>
+          <p>Gérer les demandes, résoudre les incidents, améliorer l’expérience des membres.</p>
+          <p><a class="inline-cta" href="index.html#contact">Contacter le support →</a></p>
+        </article>
+      </section>
+
+      <section class="section container">
+        <h2>Bénéfices pour les membres</h2>
+        <ul>
+          <li>Cadre clair et visibilité des responsabilités.</li>
+          <li>Processus de validation et suivi par identifiant de candidature.</li>
+          <li>Accès à des projets concrets et retours réguliers.</li>
+          <li>Culture de l’amélioration continue et du respect.</li>
+        </ul>
+      </section>
+
+      <section class="section container">
+        <h2>Comment nous rejoindre</h2>
+        <ol>
+          <li>Remplir le formulaire avec vos coordonnées et motivations.</li>
+          <li>Suivre l’identifiant communiqué et les retours via Discord.</li>
+          <li>Participer à un court échange et démarrer sur un premier livrable.</li>
+        </ol>
+        <p><a class="btn primary" href="index.html#contact">Remplir le formulaire →</a></p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>© <span id="year"></span> BOB l’éponge <span class="beta" aria-hidden="true">beta</span>. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
